@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 16px;
+        min-width: 280px;
+        margin: 0;
+      }
+      .status {
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+      .status.logged-in {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .status.pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .status.error {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .status.success {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      button {
+        width: 100%;
+        padding: 10px 16px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #f8f9fa;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button:hover {
+        background: #e9ecef;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .result {
+        margin-top: 12px;
+        font-size: 12px;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status" class="status pending">Checking...</div>
+    <button id="createRequest" style="display: none">Create a request</button>
+    <div id="result" class="result"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

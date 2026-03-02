@@ -1,0 +1,8 @@
+{
+  "name": "procurement-widget",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:config": "node scripts/build-config.js"
+  }
+}

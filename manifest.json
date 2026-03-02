@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Procurement Tender Watcher",
+  "version": "1.0.0",
+  "description": "Adds a watcher button to tender rows on tenders.procurement.gov.ge",
+  "permissions": ["cookies", "storage", "tabs"],
+  "host_permissions": [
+    "https://tenders.procurement.gov.ge/*",
+    "*://*.perapole.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://tenders.procurement.gov.ge/*"],
+      "js": ["api.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.perapole.com/*"],
+      "js": ["perapole-auth.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
